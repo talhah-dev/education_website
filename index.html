@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Primary SEO -->
+    <title>BackupVerified – Verified MySQL Backups & Restore Testing</title>
+    <meta name="description"
+        content="BackupVerified provides encrypted MySQL backups with automated restore verification. Prove your backups work before disaster strikes." />
+    <meta name="keywords"
+        content="MySQL backup, database backup, restore testing, backup verification, encrypted backups, MySQL restore, disaster recovery" />
+    <meta name="author" content="Backup Verified" />
+    <link rel="canonical" href="https://backupverified.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BackupVerified – Verified MySQL Backups" />
+    <meta property="og:description"
+        content="Encrypted MySQL backups with scheduled restore verification. Confidence you can actually recover." />
+    <meta property="og:url" content="https://backupverified.com/" />
+    <meta property="og:image" content="https://backupverified.com/assets/og-image.png" />
+    <meta property="og:site_name" content="BackupVerified" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BackupVerified – Verified MySQL Backups" />
+    <meta name="twitter:description" content="Automated MySQL backups with restore testing. Know your backups work." />
+    <meta name="twitter:image" content="https://backupverified.com/assets/og-image.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/docs/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.1/dist/lenis.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <link rel="stylesheet" href="./docs/Style.css">
+
+    <!-- Robots -->
+    <meta name="robots" content="index, follow" />
+</head>
+
+
+
+<body>
+
+
+
+    <div id="bottomToTopScroll"></div>
+    <header class="sticky top-0 z-50 w-full">
+        <div class="hidden sm:block bg-slate-900">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="flex items-center justify-between py-2 text-xs text-white">
+                    <div class="flex items-center gap-4">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-user-doctor text-emerald-400"></i>
+                            MBBS Mentorship Platform
+                        </span>
+                        <span class="hidden md:flex items-center gap-2">
+                            <i class="fa-solid fa-globe"></i>
+                            Online • Worldwide
+                        </span>
+                    </div>
+
+                    <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20need%20help%20with%20my%20MBBS%20studies."
+                        target="_blank"
+                        class="flex items-center gap-2 font-semibold text-emerald-300 hover:text-emerald-400 transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        WhatsApp Support
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur border-b border-slate-200">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="flex h-16 md:h-22 items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img src="/docs/assets/logo.png" alt="" class="h-12 md:h-14">
+                    </div>
+
+                    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+                        <a href="#home" class="hover:text-emerald-600 transition">Home</a>
+                        <a href="#about" class="hover:text-emerald-600 transition">About</a>
+                        <a href="#services" class="hover:text-emerald-600 transition">Services</a>
+                        <a href="#mentors" class="hover:text-emerald-600 transition">Mentors</a>
+                        <a href="#testimonials" class="hover:text-emerald-600 transition">Testimonials</a>
+                        <a href="#faq" class="hover:text-emerald-600 transition">FAQ</a>
+                        <a href="#contact" class="hover:text-emerald-600 transition">Contact</a>
+                    </nav>
+
+                    <div class="flex items-center gap-3">
+                        <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20want%20to%20find%20a%20mentor."
+                            target="_blank"
+                            class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:-translate-y-0.5 hover:bg-emerald-700">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            Find a Mentor
+                        </a>
+
+                        <button id="openMenu"
+                            class="md:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-700">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+        <div id="mobileOverlay" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300"></div>
+
+        <div id="mobilePanel"
+            class="absolute right-0 top-0 h-full w-full max-w-sm translate-x-full bg-white shadow-xl transition-transform duration-300 ease-in-out">
+            <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+                <div class="flex items-center gap-3">
+                    <img src="/docs/assets/logo.png" alt="" class="h-12">
+                </div>
+
+                <button id="closeMenu" class="h-10 w-10 shrink-0 rounded-xl border border-slate-200 text-slate-700">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="flex flex-col px-6 py-6 space-y-4 text-sm font-semibold text-slate-800">
+                <a href="#home" class="hover:text-emerald-600">Home</a>
+                <a href="#about" class="hover:text-emerald-600">About</a>
+                <a href="#services" class="hover:text-emerald-600">Services</a>
+                <a href="#mentors" class="hover:text-emerald-600">Mentors</a>
+                <a href="#testimonials" class="hover:text-emerald-600">Testimonials</a>
+                <a href="#faq" class="hover:text-emerald-600">FAQ</a>
+                <a href="#contact" class="hover:text-emerald-600">Contact</a>
+            </nav>
+
+            <div class="px-6 pb-6">
+                <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20want%20to%20find%20a%20mentor."
+                    target="_blank"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-emerald-700">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Find a Mentor
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <main>
+
+        <section id="home" class="relative overflow-hidden bg-white">
+            <!-- Background decorations -->
+            <div class="pointer-events-none absolute inset-0">
+                <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-emerald-100 blur-3xl"></div>
+                <div class="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-100 blur-3xl"></div>
+
+                <!-- soft grid -->
+                <div class="absolute inset-0 opacity-[0.35]" style="
+        background-image: radial-gradient(circle at 1px 1px, rgb(15 23 42 / 0.12) 1px, transparent 0);
+        background-size: 22px 22px;
+      "></div>
+            </div>
+
+            <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
+                    <!-- Left: Content -->
+                    <div data-aos="fade-uo" data-aos-duration="900">
+                        <!-- Badge -->
+                        <div
+                            class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur">
+                            <span
+                                class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                                <i class="fa-solid fa-stethoscope text-xs"></i>
+                            </span>
+                            <span class="font-medium">MBBS students • Verified mentors • Direct WhatsApp</span>
+                        </div>
+
+                        <!-- Heading -->
+                        <h1 class="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+                            Find the right <span class="text-emerald-600">Medical Mentor</span><br
+                                class="hidden sm:block" />
+                            for your MBBS journey.
+                        </h1>
+
+                        <!-- Subheading -->
+                        <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                            Med Mentor UN helps MBBS students connect with experienced professors for concept clarity,
+                            exam prep,
+                            clinical guidance, and career mentoring — all in one place.
+                        </p>
+
+                        <!-- Stats -->
+                        <div class="mt-6 grid max-w-xl grid-cols-3 gap-3">
+                            <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm backdrop-blur">
+                                <div class="text-xl font-bold text-slate-900">24/7</div>
+                                <div class="mt-1 text-xs text-slate-500">WhatsApp Support</div>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm backdrop-blur">
+                                <div class="text-xl font-bold text-slate-900">Top</div>
+                                <div class="mt-1 text-xs text-slate-500">Professor Mentors</div>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm backdrop-blur">
+                                <div class="text-xl font-bold text-slate-900">Fast</div>
+                                <div class="mt-1 text-xs text-slate-500">Quick Matching</div>
+                            </div>
+                        </div>
+
+                        <!-- CTAs -->
+                        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                            <a href="#mentors"
+                                class="group inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:-translate-y-0.5 hover:bg-emerald-700 active:translate-y-0">
+                                Browse Mentors
+                                <i class="fa-solid fa-arrow-right text-xs transition group-hover:translate-x-0.5"></i>
+                            </a>
+
+                            <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20need%20help%20with%20my%20MBBS%20studies."
+                                target="_blank"
+                                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300">
+                                <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i>
+                                WhatsApp Support
+                            </a>
+                        </div>
+
+                        <!-- Trust line -->
+                        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-600">
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-50 text-sky-700">
+                                    <i class="fa-solid fa-shield-halved text-xs"></i>
+                                </span>
+                                Verified profiles
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+                                    <i class="fa-solid fa-circle-check text-xs"></i>
+                                </span>
+                                Specialty-based matching
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-700">
+                                    <i class="fa-solid fa-bolt text-xs"></i>
+                                </span>
+                                Quick responses
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Visual / Cards -->
+                    <div class="relative" data-aos="fade-up" data-aos-duration="900">
+                        <!-- Main card -->
+                        <div
+                            class="relative rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-xl backdrop-blur">
+                            <!-- Top bar -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <img src="/docs/assets/logo.png" alt="" class="h-14">
+                                </div>
+
+                                <span
+                                    class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                                    Live
+                                </span>
+                            </div>
+
+                            <!-- Search -->
+                            <div class="mt-5">
+
+                                <!-- Chips -->
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    <span
+                                        class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Anatomy</span>
+                                    <span
+                                        class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Physiology</span>
+                                    <span
+                                        class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Pathology</span>
+                                    <span
+                                        class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Medicine</span>
+                                    <span
+                                        class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Surgery</span>
+                                </div>
+                            </div>
+
+                            <!-- Mentor cards -->
+                            <div class="mt-6 space-y-3">
+                                <!-- Card 1 -->
+                                <div
+                                    class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                                    <div class="flex items-start gap-3 md:flex-row flex-col">
+                                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80"
+                                            alt="Professor" class="h-12 w-12 rounded-2xl object-cover" />
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="truncate text-sm font-bold text-slate-900">Dr. Ayesha
+                                                    Khan</div>
+                                                <span
+                                                    class="rounded-full bg-sky-50 px-2 py-1 text-[11px] font-semibold text-sky-700">Anatomy</span>
+                                            </div>
+                                            <p class="mt-1 line-clamp-2 text-xs text-slate-600">
+                                                10+ years teaching experience • Concept clarity + exam strategy for
+                                                MBBS.
+                                            </p>
+                                            <div class="mt-3 flex items-center gap-2">
+                                                <a href="https://wa.me/923001111111?text=Hi%20Dr.%20Ayesha%2C%20I%20need%20help%20in%20Anatomy."
+                                                    target="_blank"
+                                                    class="inline-flex items-center gap-2 md:w-auto w-full text-center justify-center rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                                    WhatsApp
+                                                </a>
+                                                <a href="#mentors"
+                                                    class="hidden md:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-slate-300">
+                                                    View Profile
+                                                    <i class="fa-solid fa-angle-right text-[10px]"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2 -->
+                                <div
+                                    class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                                    <div class="flex items-start gap-3 md:flex-row flex-col">
+                                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=200&q=80"
+                                            alt="Professor" class="h-12 w-12 rounded-2xl object-cover" />
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="truncate text-sm font-bold text-slate-900">Prof. Umar
+                                                    Farooq</div>
+                                                <span
+                                                    class="rounded-full bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-700">Pathology</span>
+                                            </div>
+                                            <p class="mt-1 line-clamp-2 text-xs text-slate-600">
+                                                Clinical correlations • Past papers • High-yield topics for exams.
+                                            </p>
+                                            <div class="mt-3 flex items-center gap-2">
+                                                <a href="https://wa.me/923002222222?text=Hi%20Prof.%20Umar%2C%20I%20need%20help%20in%20Pathology."
+                                                    target="_blank"
+                                                    class="inline-flex items-center gap-2 md:w-auto w-full text-center justify-center rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                                    WhatsApp
+                                                </a>
+                                                <a href="#mentors"
+                                                    class="hidden md:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-slate-300">
+                                                    View Profile
+                                                    <i class="fa-solid fa-angle-right text-[10px]"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 3 -->
+                                <div
+                                    class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                                    <div class="flex items-start gap-3 md:flex-row flex-col">
+                                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80"
+                                            alt="Professor" class="h-12 w-12 rounded-2xl object-cover" />
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="truncate text-sm font-bold text-slate-900">Dr. Sara
+                                                    Malik</div>
+                                                <span
+                                                    class="rounded-full bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">Medicine</span>
+                                            </div>
+                                            <p class="mt-1 line-clamp-2 text-xs text-slate-600">
+                                                Clinical case discussions • OSCE tips • Ward-level guidance.
+                                            </p>
+                                            <div class="mt-3 flex items-center gap-2">
+                                                <a href="https://wa.me/923003333333?text=Hi%20Dr.%20Sara%2C%20I%20need%20help%20in%20Medicine."
+                                                    target="_blank"
+                                                    class="inline-flex items-center gap-2 md:w-auto w-full text-center justify-center rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                                    WhatsApp
+                                                </a>
+                                                <a href="#mentors"
+                                                    class="hidden md:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-slate-300">
+                                                    View Profile
+                                                    <i class="fa-solid fa-angle-right text-[10px]"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom note -->
+                            <div class="mt-5 rounded-2xl bg-slate-50 p-4 text-xs text-slate-600">
+                                <span class="font-semibold text-slate-900">Tip:</span> Click WhatsApp to message a
+                                professor instantly and get guidance.
+                            </div>
+                        </div>
+
+                        <!-- Floating mini card -->
+                        <div class="absolute -bottom-6 -left-6 hidden w-56 rounded-3xl border border-slate-200 bg-white/90 p-4 shadow-xl backdrop-blur md:block"
+                            data-aos="zoom-in" data-aos-delay="150">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </span>
+                                <div>
+                                    <div class="text-sm font-bold text-slate-900">Smart Matching</div>
+                                    <div class="text-xs text-slate-500">Choose by specialty</div>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex items-center justify-between text-xs">
+                                <span class="text-slate-600">Popular</span>
+                                <span class="font-semibold text-slate-900">Anatomy • Pathology</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating mini card -->
+                        <div class="absolute -top-6 -right-6 hidden w-56 rounded-3xl border border-slate-200 bg-white/90 p-4 shadow-xl backdrop-blur md:block"
+                            data-aos="zoom-in" data-aos-delay="220">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-600 text-white">
+                                    <i class="fa-solid fa-comments"></i>
+                                </span>
+                                <div>
+                                    <div class="text-sm font-bold text-slate-900">Direct Chat</div>
+                                    <div class="text-xs text-slate-500">WhatsApp button</div>
+                                </div>
+                            </div>
+                            <div class="mt-3 text-xs text-slate-600">
+                                Start with: <span class="font-semibold text-slate-900">“Hi Professor…”</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll hint -->
+            <div class="relative pb-8">
+                <div class="mx-auto flex max-w-7xl justify-center px-4">
+                    <a href="#about"
+                        class="group inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-800">
+                        <span
+                            class="h-10 w-10 shrink-0 rounded-full border border-slate-200 bg-white/70 shadow-sm backdrop-blur flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-down text-[11px] transition group-hover:translate-y-0.5"></i>
+                        </span>
+                        Scroll to explore
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="about" class="relative bg-slate-50 py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="mx-auto max-w-3xl text-center" data-aos="fade-up">
+                    <span
+                        class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        About Med Mentor UN
+                    </span>
+
+                    <h2 class="mt-5 text-3xl font-bold text-slate-900 sm:text-4xl">
+                        Bridging MBBS students with experienced medical mentors
+                    </h2>
+
+                    <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                        Med Mentor UN is built for medical students who struggle with concepts, exams, or clinical
+                        understanding.
+                        We connect you directly with verified professors and doctors who guide you at every step of your
+                        MBBS journey.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="0">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white">
+                            <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Choose Your Field
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Select your subject or specialty such as Anatomy, Pathology, Medicine, or Surgery based on
+                            your needs.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white">
+                            <i class="fa-solid fa-user-graduate text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Select a Mentor
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Browse verified professors with years of teaching and clinical experience and choose the
+                            right mentor.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Direct WhatsApp Help
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Instantly message your chosen mentor on WhatsApp and get guidance, explanations, and study
+                            strategies.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-16 rounded-3xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm sm:px-10"
+                    data-aos="zoom-in">
+                    <h3 class="text-xl font-bold text-slate-900 sm:text-2xl">
+                        Our mission is simple
+                    </h3>
+
+                    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                        To make high-quality medical mentorship accessible for every MBBS student, helping them succeed
+                        academically
+                        and grow confidently into skilled doctors.
+                    </p>
+
+                    <a href="#mentors"
+                        class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:-translate-y-0.5 hover:bg-emerald-700">
+                        Meet Our Mentors
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="mentors" class="relative bg-white py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+                    <div class="max-w-2xl" data-aos="fade-up">
+                        <span
+                            class="inline-flex items-center gap-2 rounded-full bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-700">
+                            <i class="fa-solid fa-users"></i>
+                            Mentors & Professors
+                        </span>
+                        <h2 class="mt-5 text-3xl font-bold text-slate-900 sm:text-4xl">
+                            Choose a mentor by specialty and message directly on WhatsApp
+                        </h2>
+                        <p class="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
+                            Explore verified medical professors with teaching and clinical experience. Pick the right
+                            mentor for your subject
+                            and connect instantly.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="0">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80"
+                                alt="Mentor" class="h-14 w-14 shrink-0 rounded-2xl object-cover" />
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="truncate text-lg font-bold text-slate-900">Dr. Ayesha Khan</h3>
+                                    <span
+                                        class="rounded-full bg-sky-50 px-3 py-1 text-[11px] font-semibold md:inline hidden text-sky-700">Anatomy</span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-600">MBBS • 10+ Years Teaching</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+                            Concept clarity, diagrams, and high-yield exam strategy for Anatomy. Friendly guidance for
+                            weak students.
+                        </p>
+
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Notes</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Past
+                                Papers</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Viva
+                                Prep</span>
+                        </div>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <a href="https://wa.me/923001111111?text=Hi%20Dr.%20Ayesha%2C%20I%20need%20help%20in%20Anatomy."
+                                target="_blank"
+                                class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                WhatsApp
+                            </a>
+
+                            <a href="#contact"
+                                class="md:inline-flex items-center justify-center rounded-2xl border border-slate-200 hidden bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80"
+                                alt="Mentor" class="h-14 w-14 shrink-0 rounded-2xl object-cover" />
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="truncate text-lg font-bold text-slate-900">Prof. Umar Farooq</h3>
+                                    <span
+                                        class="rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold md:inline hidden text-amber-700">Pathology</span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-600">FCPS • 12+ Years Experience</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+                            Clinical correlations, short tricks, and topic-wise past paper practice for Pathology exams.
+                        </p>
+
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">MCQs</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Long
+                                Qs</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">High
+                                Yield</span>
+                        </div>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <a href="https://wa.me/923002222222?text=Hi%20Prof.%20Umar%2C%20I%20need%20help%20in%20Pathology."
+                                target="_blank"
+                                class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                WhatsApp
+                            </a>
+
+                            <a href="#contact"
+                                class="md:inline-flex items-center justify-center rounded-2xl border border-slate-200 hidden bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80"
+                                alt="Mentor" class="h-14 w-14 shrink-0 rounded-2xl object-cover" />
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="truncate text-lg font-bold text-slate-900">Dr. Sara Malik</h3>
+                                    <span
+                                        class="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold md:inline hidden text-emerald-700">Medicine</span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-600">MRCP • 9+ Years Experience</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+                            Clinical case discussions, OSCE tips, and ward-level guidance for Medicine and Internal
+                            Medicine.
+                        </p>
+
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">OSCE</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Case
+                                Based</span>
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Clinical</span>
+                        </div>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <a href="https://wa.me/923003333333?text=Hi%20Dr.%20Sara%2C%20I%20need%20help%20in%20Medicine."
+                                target="_blank"
+                                class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                WhatsApp
+                            </a>
+
+                            <a href="#contact"
+                                class="md:inline-flex items-center justify-center rounded-2xl border border-slate-200 hidden bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="0">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=400&q=80"
+                                alt="Mentor" class="h-14 w-14 shrink-0 rounded-2xl object-cover" />
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="truncate text-lg font-bold text-slate-900">Dr. Hamza Ali</h3>
+                                    <span
+                                        class="rounded-full bg-violet-50 px-3 py-1 text-[11px] font-semibold md:inline hidden text-violet-700">Physiology</span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-600">PhD • 8+ Years Teaching</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+                            Clear concepts with charts and flow, quick revision plans, and strong base-building for
+                            Physiology.
+                        </p>
+
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Diagrams</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Short
+                                Notes</span>
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Revision</span>
+                        </div>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <a href="https://wa.me/923004444444?text=Hi%20Dr.%20Hamza%2C%20I%20need%20help%20in%20Physiology."
+                                target="_blank"
+                                class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                WhatsApp
+                            </a>
+
+                            <a href="#contact"
+                                class="md:inline-flex items-center justify-center rounded-2xl border border-slate-200 hidden bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80"
+                                alt="Mentor" class="h-14 w-14 shrink-0 rounded-2xl object-cover" />
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="truncate text-lg font-bold text-slate-900">Prof. Nadia Raza</h3>
+                                    <span
+                                        class="rounded-full bg-rose-50 px-3 py-1 text-[11px] font-semibold md:inline hidden text-rose-700">Pharmacology</span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-600">MPhil • 11+ Years Teaching</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+                            Drug classifications made easy, mnemonics, and exam-focused preparation for Pharmacology.
+                        </p>
+
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Mnemonics</span>
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">MCQs</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Short
+                                Tricks</span>
+                        </div>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <a href="https://wa.me/923005555555?text=Hi%20Prof.%20Nadia%2C%20I%20need%20help%20in%20Pharmacology."
+                                target="_blank"
+                                class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                WhatsApp
+                            </a>
+
+                            <a href="#contact"
+                                class="md:inline-flex items-center justify-center rounded-2xl border border-slate-200 hidden bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=400&q=80"
+                                alt="Mentor" class="h-14 w-14 shrink-0 rounded-2xl object-cover" />
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="truncate text-lg font-bold text-slate-900">Dr. Bilal Hassan</h3>
+                                    <span
+                                        class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold md:inline hidden text-slate-700">Surgery</span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-600">MS • 10+ Years Experience</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+                            Surgical basics, ward protocols, and viva-focused preparation for Surgery and clinical
+                            rotations.
+                        </p>
+
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Viva</span>
+                            <span
+                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">OSCE</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Ward
+                                Skills</span>
+                        </div>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <a href="https://wa.me/923006666666?text=Hi%20Dr.%20Bilal%2C%20I%20need%20help%20in%20Surgery."
+                                target="_blank"
+                                class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                WhatsApp
+                            </a>
+
+                            <a href="#contact"
+                                class="md:inline-flex items-center justify-center rounded-2xl border border-slate-200 hidden bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-14 flex flex-col items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-slate-50 px-6 py-8 sm:flex-row sm:px-10"
+                    data-aos="fade-up">
+                    <div class="max-w-xl">
+                        <h3 class="text-xl font-bold text-slate-900">Want help choosing the right mentor?</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Message our support and tell us your subject + problem. We’ll suggest the best mentor for
+                            you.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20need%20help%20choosing%20a%20mentor."
+                        target="_blank"
+                        class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-950">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        WhatsApp Support
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="services" class="relative bg-slate-50 py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="mx-auto max-w-3xl text-center" data-aos="fade-up">
+                    <span
+                        class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        Our Services
+                    </span>
+
+                    <h2 class="mt-5 text-3xl font-bold text-slate-900 sm:text-4xl">
+                        Everything an MBBS student needs to succeed
+                    </h2>
+
+                    <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                        From weak concepts to clinical confidence, Med Mentor UN provides complete academic and
+                        professional
+                        support through experienced medical mentors.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white">
+                            <i class="fa-solid fa-book-medical text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Concept Clarity
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Understand difficult medical concepts with simple explanations, diagrams, and real clinical
+                            examples.
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white">
+                            <i class="fa-solid fa-pen-to-square text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Exam Preparation
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            High-yield topics, past papers, MCQs, viva prep, and smart strategies to score better in
+                            exams.
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white">
+                            <i class="fa-solid fa-stethoscope text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Clinical Guidance
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Learn ward work, OSCEs, case discussions, and clinical reasoning directly from experienced
+                            doctors.
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-600 text-white">
+                            <i class="fa-solid fa-comments text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            One-to-One Mentoring
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Personal guidance based on your weaknesses, learning speed, and academic goals.
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-violet-600 text-white">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Career Mentorship
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Get advice on specialization, house job, PLAB, USMLE, and future medical career paths.
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-800 text-white">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">
+                            Instant WhatsApp Support
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            No complicated systems — message mentors directly on WhatsApp and get fast responses.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="testimonials" class="relative bg-white py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="mx-auto max-w-3xl text-center" data-aos="fade-up">
+                    <span
+                        class="inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-700">
+                        <i class="fa-solid fa-star"></i>
+                        Testimonials
+                    </span>
+
+                    <h2 class="mt-5 text-3xl font-bold text-slate-900 sm:text-4xl">
+                        Students who improved with Med Mentor UN
+                    </h2>
+
+                    <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                        Real feedback from MBBS students who cleared concepts, gained clinical confidence, and performed
+                        better in exams.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up">
+                        <div class="flex items-center gap-1 text-amber-500">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+                            I was weak in Anatomy and always confused in diagrams. After talking to the mentor,
+                            everything became clear.
+                            My viva improved a lot.
+                        </p>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=200&q=80"
+                                alt="Student" class="h-11 w-11 rounded-2xl object-cover" />
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Hassan R.</div>
+                                <div class="text-xs font-semibold text-slate-500">MBBS • 2nd Year</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center gap-1 text-amber-500">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+                            Best thing is direct WhatsApp. I asked doubts anytime and got short, high-yield answers. My
+                            Pathology exam
+                            became so easy.
+                        </p>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"
+                                alt="Student" class="h-11 w-11 rounded-2xl object-cover" />
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Aiman S.</div>
+                                <div class="text-xs font-semibold text-slate-500">MBBS • 3rd Year</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center gap-1 text-amber-500">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+
+                        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+                            The mentor guided me in clinical case discussions and OSCE. I finally understood how to
+                            present cases properly.
+                            Super helpful.
+                        </p>
+
+                        <div class="mt-6 flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80"
+                                alt="Student" class="h-11 w-11 rounded-2xl object-cover" />
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Maryam K.</div>
+                                <div class="text-xs font-semibold text-slate-500">MBBS • Final Year</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-14 rounded-3xl border border-slate-200 bg-slate-50 px-6 py-10 text-center shadow-sm sm:px-10"
+                    data-aos="zoom-in">
+                    <h3 class="text-xl font-bold text-slate-900 sm:text-2xl">
+                        Need help in a specific subject?
+                    </h3>
+
+                    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Tell us your subject and issue — we’ll recommend the best mentor for you. Direct WhatsApp
+                        support available.
+                    </p>
+
+                    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                        <a href="#mentors"
+                            class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:-translate-y-0.5 hover:bg-emerald-700">
+                            Browse Mentors
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+
+                        <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20need%20help%20with%20my%20MBBS%20subject."
+                            target="_blank"
+                            class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300">
+                            <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i>
+                            WhatsApp Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="faq" class="relative bg-slate-50 py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="mx-auto max-w-3xl text-center" data-aos="fade-up">
+                    <span
+                        class="inline-flex items-center gap-2 rounded-full bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-700">
+                        <i class="fa-solid fa-circle-question"></i>
+                        FAQ
+                    </span>
+
+                    <h2 class="mt-5 text-3xl font-bold text-slate-900 sm:text-4xl">
+                        Answers to common student questions
+                    </h2>
+
+                    <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                        Everything you need to know about Med Mentor UN, mentors, WhatsApp support, and guidance.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid gap-8 lg:grid-cols-12">
+                    <div class="lg:col-span-5" data-aos="fade-uo">
+                        <div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white">
+                                    <i class="fa-solid fa-headset text-xl"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-xl font-bold text-slate-900">Need help right now?</h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                                        Message our support on WhatsApp and we’ll recommend the best mentor for your
+                                        subject.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20need%20help%20choosing%20a%20mentor."
+                                target="_blank"
+                                class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:-translate-y-0.5 hover:bg-emerald-700">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                WhatsApp Support
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7" data-aos="fade-up">
+                        <div class="space-y-4">
+                            <div class="faq-item rounded-3xl border border-slate-200 bg-white shadow-sm">
+                                <button type="button"
+                                    class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+                                    <div class="min-w-0">
+                                        <h3 class="text-base font-bold text-slate-900 sm:text-lg">How do I contact
+                                            a mentor?</h3>
+                                        <p class="mt-1 text-sm text-slate-600">Use the WhatsApp button on the mentor
+                                            card.</p>
+                                    </div>
+                                    <span
+                                        class="faq-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 transition-transform duration-300">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </span>
+                                </button>
+                                <div
+                                    class="faq-panel max-h-0 overflow-hidden px-6 transition-[max-height] duration-500 ease-in-out">
+                                    <div class="faq-inner pb-5 text-sm leading-relaxed text-slate-600">
+                                        Go to the Mentors section, choose a professor based on your subject, then click
+                                        the WhatsApp button.
+                                        It opens WhatsApp with a pre-filled message.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item rounded-3xl border border-slate-200 bg-white shadow-sm">
+                                <button type="button"
+                                    class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+                                    <div class="min-w-0">
+                                        <h3 class="text-base font-bold text-slate-900 sm:text-lg">Is Med Mentor UN
+                                            free for students?</h3>
+                                        <p class="mt-1 text-sm text-slate-600">Depends on mentor and guidance type.</p>
+                                    </div>
+                                    <span
+                                        class="faq-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 transition-transform duration-300">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </span>
+                                </button>
+                                <div
+                                    class="faq-panel max-h-0 overflow-hidden px-6 transition-[max-height] duration-500 ease-in-out">
+                                    <div class="faq-inner pb-5 text-sm leading-relaxed text-slate-600">
+                                        Some mentors offer basic guidance for free, while others may charge for
+                                        sessions. You can confirm on WhatsApp
+                                        before starting.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item rounded-3xl border border-slate-200 bg-white shadow-sm">
+                                <button type="button"
+                                    class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+                                    <div class="min-w-0">
+                                        <h3 class="text-base font-bold text-slate-900 sm:text-lg">Which MBBS years
+                                            can use this platform?</h3>
+                                        <p class="mt-1 text-sm text-slate-600">From 1st year to final year.</p>
+                                    </div>
+                                    <span
+                                        class="faq-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 transition-transform duration-300">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </span>
+                                </button>
+                                <div
+                                    class="faq-panel max-h-0 overflow-hidden px-6 transition-[max-height] duration-500 ease-in-out">
+                                    <div class="faq-inner pb-5 text-sm leading-relaxed text-slate-600">
+                                        All MBBS students can use it. You can find mentors for basic sciences and
+                                        clinical subjects.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item rounded-3xl border border-slate-200 bg-white shadow-sm">
+                                <button type="button"
+                                    class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+                                    <div class="min-w-0">
+                                        <h3 class="text-base font-bold text-slate-900 sm:text-lg">Can mentors help
+                                            with OSCE and viva?</h3>
+                                        <p class="mt-1 text-sm text-slate-600">Yes, many mentors provide clinical prep.
+                                        </p>
+                                    </div>
+                                    <span
+                                        class="faq-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 transition-transform duration-300">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </span>
+                                </button>
+                                <div
+                                    class="faq-panel max-h-0 overflow-hidden px-6 transition-[max-height] duration-500 ease-in-out">
+                                    <div class="faq-inner pb-5 text-sm leading-relaxed text-slate-600">
+                                        Mentors guide in OSCE stations, case presentations, and viva questions. You can
+                                        request mock practice too.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item rounded-3xl border border-slate-200 bg-white shadow-sm">
+                                <button type="button"
+                                    class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+                                    <div class="min-w-0">
+                                        <h3 class="text-base font-bold text-slate-900 sm:text-lg">How do I choose
+                                            the right mentor?</h3>
+                                        <p class="mt-1 text-sm text-slate-600">Choose by specialty and your weak topics.
+                                        </p>
+                                    </div>
+                                    <span
+                                        class="faq-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 transition-transform duration-300">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </span>
+                                </button>
+                                <div
+                                    class="faq-panel max-h-0 overflow-hidden px-6 transition-[max-height] duration-500 ease-in-out">
+                                    <div class="faq-inner pb-5 text-sm leading-relaxed text-slate-600">
+                                        Select your subject and pick a mentor whose expertise matches your need. If
+                                        unsure, WhatsApp support will guide you.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contact" class="relative bg-white pb-5 pt-16 sm:pt-28">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+                <div class="mx-auto max-w-3xl text-center" data-aos="fade-up">
+                    <span
+                        class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        Contact
+                    </span>
+
+                    <h2 class="mt-5 text-3xl font-bold text-slate-900 sm:text-4xl">
+                        Contact Med Mentor UN
+                    </h2>
+
+                    <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                        Share your subject and problem — we’ll connect you with the right mentor. You can also reach us
+                        directly on WhatsApp.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid gap-8 lg:grid-cols-12">
+                    <div class="lg:col-span-5" data-aos="fade-uo">
+                        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-sm">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white">
+                                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-xl font-bold text-slate-900">WhatsApp Support</h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                                        Fast support for mentor matching, subject guidance, and quick questions.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mt-7 space-y-3">
+                                <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                    <div class="text-xs font-semibold text-slate-500">Availability</div>
+                                    <div class="mt-1 text-sm font-semibold text-slate-900">Daily • Quick Response</div>
+                                </div>
+
+                                <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                    <div class="text-xs font-semibold text-slate-500">Best for</div>
+                                    <div class="mt-1 text-sm font-semibold text-slate-900">Mentor Recommendation</div>
+                                </div>
+
+                                <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                    <div class="text-xs font-semibold text-slate-500">Email</div>
+                                    <div class="mt-1 text-sm font-semibold text-slate-900">support@medmentorun.com
+                                    </div>
+                                </div>
+
+                                <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                    <div class="text-xs font-semibold text-slate-500">Location</div>
+                                    <div class="mt-1 text-sm font-semibold text-slate-900">Online • Worldwide</div>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20need%20help%20with%20my%20MBBS%20subject."
+                                target="_blank"
+                                class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:-translate-y-0.5 hover:bg-emerald-700">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                Message on WhatsApp
+                            </a>
+
+                            <div class="mt-5 text-xs text-slate-500">
+                                By messaging, you agree to share your basic study details for mentor matching.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7" data-aos="fade-up">
+                        <form class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+                            <div class="grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label class="text-sm font-semibold text-slate-700">Full Name</label>
+                                    <input type="text" placeholder="Your name"
+                                        class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100" />
+                                </div>
+
+                                <div>
+                                    <label class="text-sm font-semibold text-slate-700">WhatsApp Number</label>
+                                    <input type="text" placeholder="+92 3xx xxxxxxx"
+                                        class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100" />
+                                </div>
+
+                                <div>
+                                    <label class="text-sm font-semibold text-slate-700">MBBS Year</label>
+                                    <select
+                                        class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100">
+                                        <option>Select year</option>
+                                        <option>1st Year</option>
+                                        <option>2nd Year</option>
+                                        <option>3rd Year</option>
+                                        <option>4th Year</option>
+                                        <option>Final Year</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="text-sm font-semibold text-slate-700">Subject / Specialty</label>
+                                    <select
+                                        class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100">
+                                        <option>Select subject</option>
+                                        <option>Anatomy</option>
+                                        <option>Physiology</option>
+                                        <option>Biochemistry</option>
+                                        <option>Pathology</option>
+                                        <option>Pharmacology</option>
+                                        <option>Medicine</option>
+                                        <option>Surgery</option>
+                                        <option>Gynecology / Obs</option>
+                                        <option>Pediatrics</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mt-5">
+                                <label class="text-sm font-semibold text-slate-700">Your Message</label>
+                                <textarea rows="5"
+                                    placeholder="Tell us your weak topics, exam type, and what help you need..."
+                                    class="mt-2 w-full resize-none rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100"></textarea>
+                            </div>
+
+                            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                                <button type="button"
+                                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-950">
+                                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                                    Send Message
+                                </button>
+
+                                <a href="#mentors"
+                                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300">
+                                    Browse Mentors
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </a>
+                            </div>
+
+                            <div class="mt-4 text-xs text-slate-500">
+                                This form is UI only. You can connect it to your backend / Formspree later.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="mt-14 rounded-3xl border border-slate-200 bg-slate-900 px-6 py-10 text-white sm:px-10"
+                    data-aos="fade-up">
+                    <div class="grid gap-8 md:grid-cols-12">
+                        <div class="md:col-span-5">
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10">
+                                    <i class="fa-solid fa-stethoscope text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-lg font-bold">Med Mentor UN</div>
+                                    <div class="text-xs text-white/70">Mentorship for MBBS students</div>
+                                </div>
+                            </div>
+
+                            <p class="mt-4 max-w-md text-sm leading-relaxed text-white/75">
+                                Helping MBBS students connect with experienced professors for concept clarity, exams,
+                                OSCE, and clinical confidence.
+                            </p>
+
+                            <div class="mt-5 flex flex-wrap gap-3">
+                                <a href="https://wa.me/923001234567?text=Hi%20Med%20Mentor%20UN%2C%20I%20need%20help%20with%20my%20MBBS%20subject."
+                                    target="_blank"
+                                    class="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    WhatsApp
+                                </a>
+
+                                <a href="#faq"
+                                    class="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
+                                    <i class="fa-solid fa-circle-question"></i>
+                                    FAQ
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-7">
+                            <div class="grid gap-8 sm:grid-cols-3">
+                                <div>
+                                    <div class="text-sm font-bold">Quick Links</div>
+                                    <div class="mt-4 space-y-3 text-sm text-white/75">
+                                        <a href="#home" class="block transition hover:text-white">Home</a>
+                                        <a href="#about" class="block transition hover:text-white">About</a>
+                                        <a href="#services" class="block transition hover:text-white">Services</a>
+                                        <a href="#mentors" class="block transition hover:text-white">Mentors</a>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="text-sm font-bold">Support</div>
+                                    <div class="mt-4 space-y-3 text-sm text-white/75">
+                                        <a href="#faq" class="block transition hover:text-white">FAQs</a>
+                                        <a href="#contact" class="block transition hover:text-white">Contact</a>
+                                        <a href="#testimonials"
+                                            class="block transition hover:text-white">Testimonials</a>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="text-sm font-bold">Contact</div>
+                                    <div class="mt-4 space-y-3 text-sm text-white/75">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-solid fa-envelope"></i>
+                                            <span>support@medmentorun.com</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-brands fa-whatsapp"></i>
+                                            <span>+92 300 1234567</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-solid fa-globe"></i>
+                                            <span>Online • Worldwide</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-5 flex items-center gap-3 text-white/70">
+                                        <a href="#"
+                                            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 transition hover:bg-white/15">
+                                            <i class="fa-brands fa-facebook-f"></i>
+                                        </a>
+                                        <a href="#"
+                                            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 transition hover:bg-white/15">
+                                            <i class="fa-brands fa-instagram"></i>
+                                        </a>
+                                        <a href="#"
+                                            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 transition hover:bg-white/15">
+                                            <i class="fa-brands fa-linkedin-in"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 h-px w-full bg-white/10"></div>
+
+                    <div
+                        class="mt-6 flex flex-col items-center justify-between gap-3 text-center text-xs text-white/60 sm:flex-row sm:text-left">
+                        <div>© <span id="year"></span> Med Mentor UN. All rights reserved.</div>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="transition hover:text-white">Privacy</a>
+                            <a href="#" class="transition hover:text-white">Terms</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            document.getElementById('year').textContent = new Date().getFullYear();
+        </script>
+
+
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.1/dist/lenis.min.js"></script>
+    <script src="./Docs/javascript/global.js"></script>
+
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-btn');
+            const panel = item.querySelector('.faq-panel');
+            const icon = item.querySelector('.faq-icon');
+
+            panel.style.maxHeight = '0px';
+
+            btn.addEventListener('click', () => {
+                const isOpen = panel.style.maxHeight && panel.style.maxHeight !== '0px';
+
+                faqItems.forEach(other => {
+                    const otherPanel = other.querySelector('.faq-panel');
+                    const otherIcon = other.querySelector('.faq-icon');
+
+                    otherPanel.style.maxHeight = '0px';
+                    otherIcon.style.transform = 'rotate(0deg)';
+                });
+
+                if (!isOpen) {
+                    panel.style.maxHeight = panel.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(45deg)';
+                }
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            faqItems.forEach(item => {
+                const panel = item.querySelector('.faq-panel');
+                if (panel.style.maxHeight && panel.style.maxHeight !== '0px') {
+                    panel.style.maxHeight = panel.scrollHeight + 'px';
+                }
+            });
+        });
+
+
+
+        const openMenu = document.getElementById('openMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobilePanel = document.getElementById('mobilePanel');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        openMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                mobilePanel.classList.remove('translate-x-full');
+                mobileOverlay.classList.remove('opacity-0');
+                mobileOverlay.classList.add('opacity-100');
+            });
+        });
+
+        const closeMobileMenu = () => {
+            mobilePanel.classList.add('translate-x-full');
+            mobileOverlay.classList.remove('opacity-100');
+            mobileOverlay.classList.add('opacity-0');
+
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+            }, 300);
+        };
+
+        closeMenu.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+
+        document.querySelectorAll('#mobilePanel a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>
